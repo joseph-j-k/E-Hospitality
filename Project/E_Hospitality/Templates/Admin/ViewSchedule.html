@@ -1,0 +1,49 @@
+{% extends 'Admin/Header.html' %} {% block content %} {% load static %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">View Schedule</h2>
+
+  <!-- Optional Search -->
+  <div class="row mb-3">
+    <div class="col-md-4 offset-md-8">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by name, date..."
+      />
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table
+      class="table table-bordered table-hover table-striped align-middle shadow-sm"
+    >
+      <thead class="table-dark text-center">
+        <tr>
+          <th>SI.NO</th>
+          <th>Doctor Name</th>
+          <th>Department</th>
+          <th>days_of_week</th>
+          <th>starting_time</th>
+          <th>end_time</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        {% for request in schedule %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            {{request.doctor.doctor_first}} {{request.patient.doctor_first}}
+          </td>
+          <td>{{request.doctor.department.department_name}}</td>
+          <td>{{ request.days_of_week }}</td>
+          <td>{{ request.starting_time }}</td>
+          <td>{{ request.end_time }}</td>
+        </tr>
+        {% endfor %}
+        <!-- Repeat rows as needed -->
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}

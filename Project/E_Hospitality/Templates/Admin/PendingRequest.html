@@ -1,0 +1,65 @@
+{% extends 'Admin/Header.html' %} {% block content %} {% load static %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Pending Appointments</h2>
+
+  <!-- Optional Search -->
+  <div class="row mb-3">
+    <div class="col-md-4 offset-md-8">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by name, date..."
+      />
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table
+      class="table table-bordered table-hover table-striped align-middle shadow-sm"
+    >
+      <thead class="table-dark text-center">
+        <tr>
+          <th>#</th>
+          <th>Patient Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Date</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        {% for request in request_list %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            {{request.patient.patient_first}} {{request.patient.patient_last}}
+          </td>
+          <td>{{ request.patient.patient_email }}</td>
+          <td>{{ request.department.department_name }}</td>
+          <td>{{ request.datetime }}</td>
+          <td>{{ request.reason }}</td>
+          <td>
+            {% if request.status == 'Pending' %}
+            <span class="badge bg-success">Pending</span>
+            {% elif request.status == 'Approved' %}
+            <span class="badge bg-warning text-dark">Approved</span>
+            {% endif %}
+          </td>
+          <td>
+            <a
+              href="{% url 'adminpanel:schedule_appointment' request.id %}"
+              class="btn btn-primary"
+              >Schedule</a
+            >
+          </td>
+        </tr>
+        {% endfor %}
+        <!-- Repeat rows as needed -->
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,95 @@
+{% extends 'Doctor/header.html' %} {% block content %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Department</title>
+
+    <style>
+      body {
+        background-color: #ffffff;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .form-container {
+        max-width: 480px;
+        margin: 80px auto;
+      }
+      .card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      }
+      .form-label {
+        font-weight: 500;
+        color: #333;
+      }
+      .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+      }
+      .btn-primary {
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+      .btn-primary:hover {
+        background-color: #0b5ed7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container form-container">
+      <div class="card p-4">
+        <h3 class="text-center text-primary mb-4">Schedule Days</h3>
+
+        <form action="" method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="txt_schedule_dates" class="form-label"
+              >Days of week</label
+            >
+            <textarea
+              class="form-control"
+              id="txt_schedule_dates"
+              name="txt_schedule_dates"
+              placeholder="Days of week you are available"
+              required
+            ></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="start_time" class="form-label">Starting time</label>
+            <input
+              type="time"
+              class="form-control"
+              id="start_time"
+              name="start_time"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="end_time" class="form-label">Ending time</label>
+            <input
+              type="time"
+              class="form-control"
+              id="end_time"
+              name="end_time"
+              required
+            />
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">
+              Submit Schedule
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    =
+  </body>
+</html>
+{% endblock %}
